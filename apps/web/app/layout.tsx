@@ -1,17 +1,24 @@
-import { Geist, Geist_Mono } from "next/font/google"
 
 import "@workspace/ui/styles/globals.css"
 import { Providers } from "@/components/providers"
+import localFont from "next/font/local"
 
-const fontSans = Geist({
-  subsets: ["latin"],
+const fontSans = localFont({
+  src: [
+    { path: "../fonts/Alibaba-Light.woff2", weight: "300", style: "normal" },
+    { path: "../fonts/Alibaba-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/Alibaba-Bold.woff2", weight: "700", style: "normal" },
+    { path: "../fonts/Alibaba-Black.woff2", weight: "900", style: "normal" },
+  ],
   variable: "--font-sans",
+  display: "swap",
 })
 
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-})
+export const metadata = {
+  title: "سامانه الکترونیک سفارت افغانستــان در تهران",
+  description: "سامانه الکترونیک سفارت افغانستــان در تهران - نوبت دهی آنلاین و خدمات کنسولی",
+}
+
 
 export default function RootLayout({
   children,
@@ -19,9 +26,9 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="fa" dir="rtl" suppressHydrationWarning>
       <body
-        className={`${fontSans.variable} ${fontMono.variable} font-sans antialiased `}
+        className={`${fontSans.variable} font-sans antialiased `}
       >
         <Providers>{children}</Providers>
       </body>
