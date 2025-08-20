@@ -32,18 +32,7 @@ const formSchema = z.object({
     message: "نام و نام خانوادگی باید حداقل ۵ کاراکتر باشد.",
   }),
   email: z.email({ message: "لطفا یک ایمیل صحیح وارد نمایید" }),
-  typeOfBug: z.enum(
-    [
-      "Critical Bug",
-      "Security Issue",
-      "SQL Injection",
-      "System Behavior Change",
-      "Other",
-    ],
-    {
-      errorMap: () => ({ message: "لطفا یک گزینه را انتخاب نمایید." }),
-    }
-  ),
+  typeOfBug: z.string(),
   description: z.string().min(300, {
     message: "توضیحات باید حداقل ۳۰۰ کاراکتر باشد.",
   }),
