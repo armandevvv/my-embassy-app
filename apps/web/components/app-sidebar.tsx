@@ -144,7 +144,7 @@ const data = {
     },
     {
       name: "اطلاع رسانی و هشدار",
-      url: "#",
+      url: "alerts-notifcation",
       icon: Newspaper,
     },
   ],
